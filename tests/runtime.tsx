@@ -1,5 +1,5 @@
 import { h, Fragment, render } from "../sdk/jsx";
-import type { Child } from "../sdk/jsx";
+import type { Child, Component as FunctionComponent } from "../sdk/jsx";
 import type { Panel, Label, Button, Input, Container, Callback } from "../sdk/widgets";
 import * as ttt from "ttt";
 
@@ -36,6 +36,10 @@ function runContracts() {
   render(panel, h("vstack", { children: <label text="ignored" /> }, <label text="override" />));
   render(panel, h("vstack", { children: <label text="ignored-null" /> }, null));
   check(labels.join("|") === "explicit|prop-child|prop-container|override", "children prop forwarding and precedence");
+  labels.length = 0;
+  const TypedComponent: FunctionComponent<{ text: string }> = ({ text }) => [text, false, <label text="typed-element" />];
+  render(panel, <TypedComponent text="typed-text" />);
+  check(labels.join("|") === "typed-text|typed-element", "typed component child return");
   click!(); change!("callback text");
   check(clicks === 1 && changed === "callback text", "callback arguments");
   const frozen = { text: "immutable" };

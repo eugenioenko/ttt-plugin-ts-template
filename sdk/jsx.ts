@@ -10,6 +10,7 @@ export interface Element {
 type Props = { [K in WidgetName]: WidgetProps[K] & (K extends ContainerName ? { children?: Child } : {}) };
 declare global {
   namespace JSX {
+    type ElementType = WidgetName | Component<never>;
     type Element = import("./jsx").Element;
     interface ElementChildrenAttribute { children: {} }
     interface IntrinsicElements extends Props {}

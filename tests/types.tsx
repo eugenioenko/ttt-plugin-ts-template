@@ -1,4 +1,4 @@
-import { h } from "../sdk/jsx";
+import { h, type Component } from "../sdk/jsx";
 const valid = <button label="OK" on_click={() => {}} />;
 // @ts-expect-error misspelled callback
 const badCallback = <button label="OK" onClick={() => {}} />;
@@ -14,3 +14,9 @@ const unsupportedWidth = <button label="OK" width={10} />;
 const unsupportedStyle = <label text="OK" style="filled" />;
 // @ts-expect-error only boxes support fixed width among these containers
 const unsupportedContainerWidth = <hstack width={10} />;
+const TypedComponent: Component<{ text: string }> = ({ text }) => <label text={text} />;
+const typedComponent = <TypedComponent text="typed" />;
+// @ts-expect-error typed component props remain required
+const missingComponentProp = <TypedComponent />;
+// @ts-expect-error component props retain their types
+const invalidComponentProp = <TypedComponent text={10} />;
