@@ -8,3 +8,9 @@ const badValue = <checkbox label="OK" checked="yes" />;
 const badChildren = <button label="OK"><label text="nested" /></button>;
 // @ts-expect-error text is required
 const missingText = <label />;
+// @ts-expect-error width is supported on labels and boxes, not buttons
+const unsupportedWidth = <button label="OK" width={10} />;
+// @ts-expect-error button variants are not text styles
+const unsupportedStyle = <label text="OK" style="filled" />;
+// @ts-expect-error only boxes support fixed width among these containers
+const unsupportedContainerWidth = <hstack width={10} />;

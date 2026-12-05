@@ -44,7 +44,7 @@ function openDashboard() {
   const language = editor.language();
   const lines = editor.line_count();
   ttt.open_tab({ id: "dashboard", title: "TSX Playground",
-    render: view(() => <vstack gap={1} padding_left={1} padding_right={1}>
+    render: view(() => <scrollview><vstack gap={1} padding_left={1} padding_right={1}>
       <Greeting value={name} />
       <box height={5}><markdown text={"## A TypeScript plugin running as Lua\n\nThis tab uses the same JSX components as the sidebar."} /></box>
       <label text={`Captured file: ${file}`} />
@@ -57,7 +57,7 @@ function openDashboard() {
       <label text={`Count: ${count}`} />
       <progress value={Math.min(count / 10, 1)} style="success" />
       {["Typed properties", "Reusable components", "Native ttt widgets"].map(text => <label text={text} />)}
-    </vstack>),
+    </vstack></scrollview>),
   });
 }
 

@@ -7,11 +7,11 @@ import { resolve, join } from "node:path";
 
 const binary = process.env.TTT_BIN;
 if (!binary) throw new Error("Set TTT_BIN to a current ttt binary; these tests execute compiled Lua in its sandbox");
-function session(plugin, actions, verify) {
+function session(plugin, actions, verify, size = "110x36") {
   const dir = mkdtempSync(join(tmpdir(), "ttt-tsx-"));
   try {
     const screen = join(dir, "screen.txt"), debug = join(dir, "debug.json");
-    execFileSync(binary, ["--plugin", resolve(plugin), "--size", "110x36", "--exec",
+    execFileSync(binary, ["--plugin", resolve(plugin), "--size", size, "--exec",
       `${actions}; screenshot ${screen}; debug ${debug}; quit`], {
       cwd: dir, env: { ...process.env, TTT_CONFIG_DIR: join(dir, "config") }, timeout: 15000,
     });
@@ -37,4 +37,9 @@ test("dialog input, save and shared component in custom tab", () => {
 });
 test("cancel leaves greeting unchanged", () => {
   session("dist/init.lua", 'exec "Show"; exec "Personalize"; type Ignored; key Escape', screen => assert.match(screen, /Hello, World!/));
+});
+test("dashboard scrolls in an 80 by 24 terminal", () => {
+  session("dist/init.lua", 'exec "Show"; exec "Open dashboard"; click 78 21', screen => {
+    assert.match(screen, /Native ttt widgets/);
+  }, "80x24");
 });
