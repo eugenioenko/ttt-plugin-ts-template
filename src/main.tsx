@@ -27,7 +27,8 @@ function openDialog() {
       <hstack height={1} gap={1} align="right">
         <button label="Cancel" style="muted" on_click={() => ttt.close_dialog()} />
         <button label="Save" on_click={() => {
-          name = draft.trim() === "" ? "World" : draft.trim();
+          const [trimmed] = string.gsub(draft, "^%s*(.-)%s*$", "%1");
+          name = trimmed === "" ? "World" : trimmed;
           storage.set("name", name);
           ttt.close_dialog();
           sidebar?.redraw();

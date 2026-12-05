@@ -28,6 +28,8 @@ Lua varargs so an omitted JSX child cannot truncate its later siblings.
 - Avoid JavaScript `Error` objects: TSTL's stack formatting expects the Lua debug
   library, which ttt does not expose. Use Lua `error(message)` and `pcall` when
   errors need to cross the sandbox boundary.
+- This TSTL version’s JavaScript trim helpers can split UTF-8 characters. For
+  ASCII whitespace trimming, use Lua `%s` patterns, as the demo does.
 - Lua treats zero and empty strings as truthy. Compare explicitly (`count > 0`,
   `text !== ""`) rather than relying on JavaScript truthiness or `text || fallback`.
 - Keep host calls that require application wiring inside commands, rendering, or
@@ -59,9 +61,10 @@ modules need explicit declarations and a compatibility test.
 
 The prototype supports typed props, function components, fragments, nested
 containers, conditional rendering, and dense arrays such as `.map()` results.
-Do not use sparse arrays or arrays containing `undefined`: Lua tables do not retain
-JavaScript array lengths through holes. Filter first or return `false` for an
-omitted item. Use explicit `text`/`label` props on leaf widgets.
+The renderer orders numeric array entries explicitly, so nested nil children do
+not hide later siblings. Use dense arrays for other TypeScript array operations:
+Lua tables do not retain JavaScript array lengths through holes. Use explicit
+`text`/`label` props on leaf widgets.
 
 ## Deliberately outside this prototype
 

@@ -40,6 +40,11 @@ function runContracts() {
   const TypedComponent: FunctionComponent<{ text: string }> = ({ text }) => [text, false, <label text="typed-element" />];
   render(panel, <TypedComponent text="typed-text" />);
   check(labels.join("|") === "typed-text|typed-element", "typed component child return");
+  labels.length = 0;
+  const missing = (): Child => undefined;
+  render(panel, <vstack>{[missing(), "after-first-nil", ["nested-first", missing(), "nested-last"], missing(), "last"]}</vstack>);
+  render(panel, [missing(), missing()]);
+  check(labels.join("|") === "after-first-nil|nested-first|nested-last|last", "nested sparse child ordering");
   click!(); change!("callback text");
   check(clicks === 1 && changed === "callback text", "callback arguments");
   const frozen = { text: "immutable" };

@@ -30,8 +30,8 @@ test("sidebar button callbacks and conditional JSX", () => {
   });
 });
 test("dialog input, save and shared component in custom tab", () => {
-  session("dist/init.lua", 'exec "Show"; exec "Personalize"; key ctrl+a; type Ada; key Tab; key Tab; key Enter; exec "Open dashboard"', (screen, state) => {
-    assert.match(screen, /Hello, Ada!/); assert.match(screen, /Native ttt widgets/);
+  session("dist/init.lua", 'exec "Show"; exec "Personalize"; key ctrl+a; type déjà; key Tab; key Tab; key Enter; exec "Open dashboard"', (screen, state) => {
+    assert.match(screen, /Hello, déjà!/); assert.match(screen, /Native ttt widgets/);
     assert.equal(state.overlay, null); assert.ok(state.tabs.some(tab => tab.path === "plugin:tsx-demo:dashboard"));
   });
 });
