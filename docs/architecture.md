@@ -8,7 +8,9 @@ Container children run inside the host's `render` callback, so layout, clipping,
 keyboard focus, mouse events, and widget state remain host responsibilities.
 
 Function components are evaluated when the renderer visits them. Fragments and
-nested arrays flatten in declaration order. Null, undefined, and boolean JSX
+nested arrays flatten in declaration order. An explicit `children` prop is used
+when no nested children are supplied; nested children take precedence, including
+an explicit null child. Null, undefined, and boolean JSX
 children are omitted; zero is rendered as a label. The factory explicitly counts
 Lua varargs so an omitted JSX child cannot truncate its later siblings.
 
