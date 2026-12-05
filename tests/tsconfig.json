@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "rootDir": "..", "outDir": "../.test-build" },
+  "tstl": { "luaBundle": "runtime.lua", "luaBundleEntry": "runtime.tsx" },
+  "include": ["../sdk", "runtime.tsx", "types.tsx"]
+}

@@ -1,0 +1,34 @@
+  File   Edit   Selection   View   Options   Help
+╭──────────────────────────────╮          ╭──────────────────╮
+│ Explore  TSX Demo       »  ⋮ │ untitled │ TSX Playground ✕ │                                   ⋮
+│──────────────────────────────├──────────╯                  ╰─────────────────────────────────────╮
+│ Hello, World!                │ Hello, World!                                                     │
+│                              │                                                                   │
+│ Count: 0                     │ ## A TypeScript plugin running as Lua                             │
+│                              │                                                                   │
+│  Increment                   │ This tab uses the same JSX components as the sidebar.             │
+│                              │                                                                   │
+│  Personalize                 │                                                                   │
+│                              │                                                                   │
+│  Open dashboard              │ Captured file: untitled                                           │
+│                              │                                                                   │
+│  Command palette             │ Language: Plain text · Lines: 1                                   │
+│                              │                                                                   │
+│                              │  Increment   Personalize   Close tab                              │
+│                              │                                                                   │
+│                              │ Count: 0                                                          │
+│                              │                                                                   │
+│                              │ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│                              │                                                                   │
+│                              │ Typed properties                                                  │
+│                              │                                                                   │
+│                              │ Reusable components                                               │
+│                              │                                                                   │
+│                              │ Native ttt widgets                                                │
+│                              │                                                                   │
+│                              │                                                                   │
+│                              │                                                                   │
+│                              │                                                                   │
+│                              │                                                                   │
+╰──────────────────────────────┴───────────────────────────────────────────────────────────────────╯
+                                                               Ln 1, Col 1   Spaces: 4   UTF-8   LF

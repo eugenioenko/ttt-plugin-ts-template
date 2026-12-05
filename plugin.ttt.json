@@ -1,0 +1,16 @@
+{
+  "name": "tsx-demo",
+  "displayName": "TSX Demo",
+  "description": "A TypeScript and JSX playground for native ttt plugins.",
+  "version": "0.1.0",
+  "author": "eugenioenko",
+  "entry": "init.lua",
+  "api": 1,
+  "permissions": {
+    "panel.sidebar": true,
+    "panel.editor": true,
+    "commands": true,
+    "editor.read": true,
+    "storage": true
+  }
+}
